@@ -1,4 +1,4 @@
-# `@auxen/ai-sdk-provider`
+# `@auxen-ai/ai-sdk-provider`
 
 [Vercel AI SDK](https://sdk.vercel.ai/) provider for **[Auxen](https://auxen.ai)** — dedicated, OpenAI-compatible LLM endpoints.
 
@@ -7,14 +7,14 @@ Each Auxen instance is a per-customer GPU running one open-source model (Llama, 
 ## Install
 
 ```bash
-npm install @auxen/ai-sdk-provider
+npm install @auxen-ai/ai-sdk-provider
 # or pnpm add / yarn add / bun add
 ```
 
 ## Usage
 
 ```ts
-import { createAuxen } from "@auxen/ai-sdk-provider";
+import { createAuxen } from "@auxen-ai/ai-sdk-provider";
 import { generateText, streamText } from "ai";
 
 const auxen = createAuxen({
@@ -46,7 +46,7 @@ The provider reads these by default — set them once and call `createAuxen()` w
 | `AUXEN_API_KEY`   | Per-instance `auxk_*` bearer token                           |
 
 ```ts
-import { auxen } from "@auxen/ai-sdk-provider";
+import { auxen } from "@auxen-ai/ai-sdk-provider";
 
 const { text } = await generateText({
   model: auxen("llama-3.1-8b"),

@@ -1,5 +1,5 @@
 {
-  "name": "@auxen/ai-sdk-provider",
+  "name": "@auxen-ai/ai-sdk-provider",
   "version": "0.1.0",
   "description": "Vercel AI SDK provider for Auxen — dedicated, OpenAI-compatible LLM endpoints (https://auxen.ai).",
   "license": "Apache-2.0",
