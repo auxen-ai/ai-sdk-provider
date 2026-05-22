@@ -1,0 +1,69 @@
+{
+  "name": "@auxen/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK provider for Auxen — dedicated, OpenAI-compatible LLM endpoints (https://auxen.ai).",
+  "license": "Apache-2.0",
+  "homepage": "https://auxen.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/auxen-ai/ai-sdk-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/auxen-ai/ai-sdk-provider/issues"
+  },
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel",
+    "llm",
+    "openai-compatible",
+    "auxen",
+    "llama",
+    "qwen",
+    "mistral"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "src",
+    "!src/**/*.test.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit",
+    "prepublishOnly": "npm run type-check && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^1.0.0 || ^2.0.0 || ^3.0.0",
+    "@ai-sdk/provider": "^2.0.0 || ^3.0.0 || ^4.0.0",
+    "@ai-sdk/provider-utils": "^2.0.0 || ^3.0.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0",
+    "@types/node": "^20.0.0"
+  },
+  "peerDependencies": {
+    "zod": "^3.0.0 || ^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
