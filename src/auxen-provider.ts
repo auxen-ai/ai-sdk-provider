@@ -102,7 +102,12 @@ export function createAuxen(
  * Reads AUXEN_API_BASE + AUXEN_API_KEY from the environment at first use.
  */
 let _defaultProvider: AuxenProvider | undefined;
-export const auxen: AuxenProvider = new Proxy({} as AuxenProvider, {
+const lazyAuxenProvider = ((modelId: AuxenChatModelId) => {
+  if (!_defaultProvider) _defaultProvider = createAuxen();
+  return _defaultProvider(modelId);
+}) as AuxenProvider;
+
+export const auxen: AuxenProvider = new Proxy(lazyAuxenProvider, {
   get(_target, prop) {
     if (!_defaultProvider) _defaultProvider = createAuxen();
     return Reflect.get(_defaultProvider, prop);

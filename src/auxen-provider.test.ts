@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { createAuxen } from "./auxen-provider";
+import { auxen, createAuxen } from "./auxen-provider";
 
 const SAMPLE_BASE = "https://api.auxen.ai/v1/inst_test/v1";
 const SAMPLE_KEY = "auxk_test_fake";
@@ -36,6 +36,14 @@ describe("createAuxen", () => {
     const provider = createAuxen();
     expect(provider).toBeDefined();
     const model = provider("llama-3.1-8b");
+    expect(model.provider.startsWith("auxen")).toBe(true);
+    expect(model.modelId).toBe("llama-3.1-8b");
+  });
+
+  it("default provider export is callable", () => {
+    process.env.AUXEN_API_BASE = SAMPLE_BASE;
+    process.env.AUXEN_API_KEY = SAMPLE_KEY;
+    const model = auxen("llama-3.1-8b");
     expect(model.provider.startsWith("auxen")).toBe(true);
     expect(model.modelId).toBe("llama-3.1-8b");
   });
